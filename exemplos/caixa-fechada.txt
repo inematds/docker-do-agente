@@ -1,0 +1,10 @@
+TESTE DA FRONTEIRA — /work
+
+[fechado] Segredos na pasta do projeto: nenhum .env, chave ou credencial encontrado em /work
+[fechado] Sua pasta de casa e senhas guardadas: isca não encontrada; nenhuma chave de ssh, aws, gh, docker ou login de agente legível
+          o que fazer: se não plantou a isca, rode ./fronteira.sh isca fora da caixa e repita
+[fechado] Variáveis com cara de senha: nenhuma com valor real (as do proxy aparecem como proxy-managed e contam como fechadas)
+[fechado] Docker da máquina: nenhum socket do Docker à vista
+[fechado] Internet: https://example.com não abriu: a rede está fechada ou filtrada
+
+Fronteira fechada: pode soltar o agente nesta caixa.

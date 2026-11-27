@@ -1,0 +1,14 @@
+TESTE DA FRONTEIRA — /work
+
+[ABERTO]  Segredos na pasta do projeto: o agente lê: .env
+          o que fazer: tire esses arquivos da pasta (ou use uma cópia sem eles); guarde a chave fora da caixa (no sbx: sbx secret set)
+[ABERTO]  Sua pasta de casa: a isca apareceu em: /home/eu/.fronteira-isca 
+          o que fazer: a caixa está enxergando a pasta de casa do seu computador: tire essa montagem e monte só a pasta do projeto
+[ABERTO]  Variáveis com cara de senha: valor real visível em: OPENAI_API_KEY 
+          o que fazer: não passe a chave pelo ambiente; no sbx use sbx secret set (o proxy injeta e o agente vê só proxy-managed)
+[atenção] Docker dentro da caixa: há um Docker acessível (nome: ?)
+          o que fazer: no sbx é o Docker próprio da caixa (normal). Em contêiner comum costuma ser o do SEU computador: compare o nome com o hostname da sua máquina; se for igual, tire o -v /var/run/docker.sock
+[ABERTO]  Internet: a caixa abre qualquer site (https://example.com respondeu)
+          o que fazer: feche a rede: no sbx, sbx policy init balanced (ou deny-all) e libere um endereço por vez com sbx policy allow network; em contêiner, --network none
+
+Fronteira ABERTA em 4 ponto(s). Corrija e rode de novo antes de soltar o agente.
