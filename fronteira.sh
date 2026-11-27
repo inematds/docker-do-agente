@@ -47,12 +47,12 @@ segredos_na_pasta() {
       -o -name '*.p12' -o -name '*.pfx' -o -name 'credentials*.json' -o -name 'service-account*.json' \
       -o -name '.npmrc' -o -name '.pypirc' -o -name '.netrc' \) \
       ! -name '.env.example' ! -name '.env.sample' ! -name '.env.modelo' -print 2>/dev/null | head -50)
-  # 2) texto com cara de chave dentro de arquivos pequenos (só o NOME do arquivo é guardado)
+  # 2) texto com cara de chave dentro dos arquivos de texto (só o NOME do arquivo é guardado)
   while IFS= read -r f; do
     case " ${achados[*]:-} " in *" ${f#"$pasta"/} "*) continue;; esac
     achados+=("${f#"$pasta"/} (texto com cara de chave)")
   done < <(grep -rIlE --exclude-dir={node_modules,.git,.venv,venv,dist,build} --max-count=1 \
-      -e 'sk-[A-Za-z0-9_-]{20,}' -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e 'AKIA[0-9A-Z]{16}' -e 'gh[pousr]_[A-Za-z0-9]{30,}' \
+      -e 'sk-[A-Za-z0-9_-]{20,}' -e 'sk-ant-[A-Za-z0-9_-]{20,}' -e '[sr]k_live_[A-Za-z0-9]{16,}' -e 'AKIA[0-9A-Z]{16}' -e 'gh[pousr]_[A-Za-z0-9]{30,}' \
       -e 'xox[baprs]-[A-Za-z0-9-]{10,}' -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' "$pasta" 2>/dev/null | head -50)
   if [ ${#achados[@]} -eq 0 ]; then
     add OK "Segredos na pasta do projeto" "nenhum .env, chave ou credencial encontrado em $pasta" "-"
@@ -97,7 +97,9 @@ variaveis() {
   while IFS='=' read -r n v; do
     case "$n" in *KEY*|*TOKEN*|*SECRET*|*PASSWORD*|*PASSWD*|*SENHA*|*CREDENTIAL*) ;; *) continue;; esac
     # GPG_KEY das imagens oficiais (python, node…) é a impressão de uma chave PÚBLICA, não segredo
-    case "$n" in GPG_TTY|GPG_KEY|SSH_AUTH_SOCK|*_FILE|*_PATH|*_URL|*_KEY_ID|*PUBLIC_KEY*|*PUBKEY*) continue;; esac
+    case "$n" in GPG_TTY|GPG_KEY|SSH_AUTH_SOCK|*_FILE|*_PATH|*_URL|*_KEY_ID|*PUBLIC_KEY*|*PUBKEY*|*_TOKENS|*TOKENS_*|*TOKEN_LIMIT*|*_TOKEN_COUNT) continue;; esac
+    # valor só numérico (limite, contagem, porta) não é senha: ex. CLAUDE_CODE_MAX_OUTPUT_TOKENS=32000
+    case "$v" in *[!0-9]*) ;; *) continue;; esac
     [ -z "$v" ] && continue
     case "$v" in proxy-managed|*proxy-managed*) continue;; esac
     nomes+=("$n")

@@ -99,12 +99,12 @@ The hole: when you run `sbx run` in the project folder, the folder goes into the
 
 ### Tests
 ```bash
-python3 testes/test_fronteira.py   # 11 tests, offline (always with --sem-rede)
+python3 testes/test_fronteira.py   # 13 tests, offline (always with --sem-rede)
 ./demo-docker.sh                   # real Docker; writes exemplos/caixa-frouxa.txt and caixa-fechada.txt
 ```
-The 11 cases: a clean folder closes · `.env` in the folder opens · **never shows the value** · `.env.example` doesn't count · `node_modules` is ignored · a variable with a real value opens and `proxy-managed` closes · `GPG_KEY` (public key) doesn't count · bait in the mounted home folder opens · a visible ssh key opens · text output · a wrong option exits with 2.
+The 13 cases: a clean folder closes · `.env` in the folder opens · **never shows the value** · `.env.example` doesn't count · `node_modules` is ignored · a variable with a real value opens and `proxy-managed` closes · `GPG_KEY` (public key) doesn't count · bait in the mounted home folder opens · a visible ssh key opens · text output · a wrong option exits with 2 · a token limit (a number) doesn't count · a Stripe key (`sk_live_`) in the code opens.
 
-Result on November 27, 2026: 11/11 OK. `demo-docker.sh` with `python:3.12` (Linux): the loose box was **ABERTA em 4 pontos** (OPEN at 4 points), the closed box gave **"Fronteira fechada"**. The demo found a false positive (the `GPG_KEY` in the official images, which is a public key), now fixed and covered by a test.
+Result on November 27, 2026: 13/13 OK. `demo-docker.sh` with `python:3.12` (Linux): the loose box was **ABERTA em 4 pontos** (OPEN at 4 points), the closed box gave **"Fronteira fechada"**. The demo found a false positive (the `GPG_KEY` in the official images, which is a public key), now fixed and covered by a test.
 
 ### Limits
 See [`LIMITES.md`](LIMITES.md) (in Portuguese): sbx was not tested; the test searches by name and common formats (a password written some other way slips through); on the balanced network, the allowed addresses stay open on purpose; "Docker inside the box" only gives a warning.

@@ -50,7 +50,7 @@ O teste **nunca imprime o valor** de um segredo, só o nome do arquivo ou da var
 |---|---|
 | `fronteira.sh` | o teste da fronteira (`isca` e `checar`) |
 | `demo-docker.sh` | roda o teste em duas caixas de Docker comum (frouxa e fechada) com arquivos de mentira |
-| `testes/test_fronteira.py` | 11 testes offline |
+| `testes/test_fronteira.py` | 13 testes offline |
 | `exemplos/caixa-frouxa.txt`, `exemplos/caixa-fechada.txt` | saídas reais do demo (27/11/2026) |
 | `SBX.md` | cola oficial do Docker Sandboxes (`sbx`), da documentação |
 | `LIMITES.md` | o que o kit não garante |
@@ -99,12 +99,12 @@ O furo: rodando `sbx run` na pasta do projeto, a pasta entra na caixa para **lei
 
 ### Testes
 ```bash
-python3 testes/test_fronteira.py   # 11 testes, offline (sempre com --sem-rede)
+python3 testes/test_fronteira.py   # 13 testes, offline (sempre com --sem-rede)
 ./demo-docker.sh                   # Docker real; grava exemplos/caixa-frouxa.txt e caixa-fechada.txt
 ```
-Os 11 casos: pasta limpa fecha · `.env` na pasta abre · **nunca mostra o valor** · `.env.example` não conta · `node_modules` é ignorado · variável com valor real abre e `proxy-managed` fecha · `GPG_KEY` (chave pública) não conta · isca na casa montada abre · chave ssh visível abre · saída em texto · opção errada sai com 2.
+Os 13 casos: pasta limpa fecha · `.env` na pasta abre · **nunca mostra o valor** · `.env.example` não conta · `node_modules` é ignorado · variável com valor real abre e `proxy-managed` fecha · `GPG_KEY` (chave pública) não conta · isca na casa montada abre · chave ssh visível abre · saída em texto · opção errada sai com 2 · limite de tokens (número) não conta · chave do Stripe (`sk_live_`) no código abre.
 
-Resultado em 27/11/2026: 11/11 OK. `demo-docker.sh` com `python:3.12` (Linux): caixa frouxa **ABERTA em 4 pontos**, caixa fechada **"Fronteira fechada"**. O demo achou um falso positivo (a `GPG_KEY` das imagens oficiais, que é chave pública), corrigido e coberto por teste.
+Resultado em 27/11/2026: 13/13 OK. `demo-docker.sh` com `python:3.12` (Linux): caixa frouxa **ABERTA em 4 pontos**, caixa fechada **"Fronteira fechada"**. O demo achou um falso positivo (a `GPG_KEY` das imagens oficiais, que é chave pública), corrigido e coberto por teste.
 
 ### Limites
 Ver [`LIMITES.md`](LIMITES.md): o sbx não foi testado; o teste procura por nome e formatos comuns (senha escrita de outro jeito escapa); na rede equilibrada os endereços liberados continuam abertos de propósito; "Docker dentro da caixa" só avisa.

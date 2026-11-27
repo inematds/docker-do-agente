@@ -68,6 +68,16 @@ class Fronteira(unittest.TestCase):
         rc, r = rodar(self.d, env={"GPG_KEY": "7169605F62C751356D054A26A821E680E5FA6305"})
         self.assertEqual(item(r, "Variáveis")["estado"], "OK")
 
+    def test_limite_de_tokens_nao_conta(self):
+        # achado do revisor (27/11/2026): CLAUDE_CODE_MAX_OUTPUT_TOKENS=32000 virava "senha"
+        rc, r = rodar(self.d, env={"CLAUDE_CODE_MAX_OUTPUT_TOKENS": "32000", "MAX_THINKING_TOKENS": "8000"})
+        self.assertEqual(item(r, "Variáveis")["estado"], "OK")
+
+    def test_chave_stripe_no_codigo(self):
+        (self.d / "pay.js").write_text("const k = 'sk_live_" + "a1B2" * 6 + "';\n")
+        rc, r = rodar(self.d)
+        self.assertIn("pay.js", item(r, "Segredos na pasta")["detalhe"])
+
     def test_isca_na_casa_montada(self):
         casa_host = pathlib.Path(tempfile.mkdtemp())
         subprocess.run(["bash", str(SCRIPT), "isca"], env={"PATH": os.environ["PATH"], "HOME": str(casa_host)},

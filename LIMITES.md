@@ -3,7 +3,7 @@
 - **O `sbx` não foi instalado nem rodado na máquina onde o kit foi feito** (27/11/2026). O instalador do Linux
   (`curl -fsSL https://get.docker.com | sudo SBX=1 sh`) mexe no Docker que roda outros serviços ali, e o usuário não
   está no grupo `kvm`. Os comandos do `SBX.md` vêm da documentação oficial, lida em 27/11/2026: confira no seu `sbx --help`.
-- O `fronteira.sh` foi testado: 11 testes offline e o `demo-docker.sh` em Docker comum (imagem python:3.12, Linux).
+- O `fronteira.sh` foi testado: 13 testes offline e o `demo-docker.sh` em Docker comum (imagem python:3.12, Linux).
   Dentro de um sandbox do `sbx` ele ainda não rodou.
 - O teste procura segredos por NOME de arquivo e por padrões comuns de chave (sk-, sk-ant-, AKIA, ghp_, xox, chave privada).
   Senha escrita de outro jeito escapa. Ele diminui o risco; não prova que não há segredo.

@@ -50,7 +50,7 @@ La prueba **nunca imprime el valor** de un secreto, solo el nombre del archivo o
 |---|---|
 | `fronteira.sh` | la prueba de la frontera (`isca` y `checar`) |
 | `demo-docker.sh` | ejecuta la prueba en dos cajas de Docker común (floja y cerrada) con archivos falsos |
-| `testes/test_fronteira.py` | 11 pruebas offline |
+| `testes/test_fronteira.py` | 13 pruebas offline |
 | `exemplos/caixa-frouxa.txt`, `exemplos/caixa-fechada.txt` | salidas reales del demo (27 de noviembre de 2026) |
 | `SBX.md` (en portugués) | hoja de referencia oficial de Docker Sandboxes (`sbx`), tomada de la documentación |
 | `LIMITES.md` (en portugués) | lo que el kit no garantiza |
@@ -99,12 +99,12 @@ El hueco: al ejecutar `sbx run` en la carpeta del proyecto, la carpeta entra en 
 
 ### Pruebas
 ```bash
-python3 testes/test_fronteira.py   # 11 pruebas, offline (siempre con --sem-rede)
+python3 testes/test_fronteira.py   # 13 pruebas, offline (siempre con --sem-rede)
 ./demo-docker.sh                   # Docker real; guarda exemplos/caixa-frouxa.txt y caixa-fechada.txt
 ```
-Los 11 casos: una carpeta limpia queda cerrada · un `.env` en la carpeta abre · **nunca muestra el valor** · `.env.example` no cuenta · `node_modules` se ignora · una variable con valor real abre y `proxy-managed` cierra · `GPG_KEY` (clave pública) no cuenta · el señuelo en la carpeta personal montada abre · una clave ssh visible abre · salida en texto · una opción incorrecta sale con 2.
+Los 13 casos: una carpeta limpia queda cerrada · un `.env` en la carpeta abre · **nunca muestra el valor** · `.env.example` no cuenta · `node_modules` se ignora · una variable con valor real abre y `proxy-managed` cierra · `GPG_KEY` (clave pública) no cuenta · el señuelo en la carpeta personal montada abre · una clave ssh visible abre · salida en texto · una opción incorrecta sale con 2 · un límite de tokens (un número) no cuenta · una clave de Stripe (`sk_live_`) en el código abre.
 
-Resultado el 27 de noviembre de 2026: 11/11 OK. `demo-docker.sh` con `python:3.12` (Linux): caja floja **ABIERTA en 4 puntos**, caja cerrada **"Fronteira fechada"**. El demo encontró un falso positivo (la `GPG_KEY` de las imágenes oficiales, que es una clave pública), corregido y cubierto por una prueba.
+Resultado el 27 de noviembre de 2026: 13/13 OK. `demo-docker.sh` con `python:3.12` (Linux): caja floja **ABIERTA en 4 puntos**, caja cerrada **"Fronteira fechada"**. El demo encontró un falso positivo (la `GPG_KEY` de las imágenes oficiales, que es una clave pública), corregido y cubierto por una prueba.
 
 ### Límites
 Ver [`LIMITES.md`](LIMITES.md) (en portugués): el sbx no se probó; la prueba busca por nombres y formatos comunes (una contraseña escrita de otra forma se escapa); en la red equilibrada, las direcciones permitidas siguen abiertas a propósito; "Docker dentro de la caja" solo advierte.
