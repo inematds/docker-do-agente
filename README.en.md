@@ -50,7 +50,7 @@ The test **never prints the value** of a secret, only the name of the file or va
 |---|---|
 | `fronteira.sh` | the boundary test (`isca`, bait, and `checar`, check) |
 | `demo-docker.sh` | runs the test in two regular Docker boxes (loose and closed) with fake files |
-| `testes/test_fronteira.py` | 11 offline tests |
+| `testes/test_fronteira.py` | 13 offline tests |
 | `exemplos/caixa-frouxa.txt`, `exemplos/caixa-fechada.txt` | real outputs from the demo (November 27, 2026) |
 | `SBX.md` | official Docker Sandboxes (`sbx`) cheat sheet, from the documentation (in Portuguese) |
 | `LIMITES.md` | what the kit does not guarantee (in Portuguese) |
